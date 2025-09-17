@@ -11,7 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        $middleware->alias([
+           'auth.type' => \App\Http\Middleware\CheckUserType::class,
+        ]);
+        $middleware->append(\App\Http\Middleware\UpdateUserLastActiveAt::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
